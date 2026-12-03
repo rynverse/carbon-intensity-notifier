@@ -10,7 +10,7 @@ def main(): ## Request Carbon Intensity from Carbon Intensity API (NESO)
 
 def getDate(): ## Get current date using datetime
     print("Getting Date/Time information")
-    currentDate = datetime.datetime.now().strftime("%Y-%m-%d")
+    currentDate = datetime.datetime.now().strftime("%Y-%m-%d") ## Hopefully compatible with Carbon Intensity API
     print(f"Current Date: {currentDate}")
 
 def getCarbonInfo():
