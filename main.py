@@ -3,17 +3,18 @@ import datetime
 
 def main(): ## Request Carbon Intensity from Carbon Intensity API (NESO)
     print("Carbon Intensity Notifier Script is starting...")
-    today = getDate()
+
+    ## Get Dates
+    print("Getting Date/Time information")
+    today = datetime.date.today()
+    print(f"Current Date: {today}")
     tomorrow = datetime.date.today() + datetime.timedelta(days=1)
+    print(f"Tomorrow Date: {tomorrow}")
+
+    ## Get Carbon Info
     todaysCarbonInfo = getCarbonInfo(today)
     tomorrowCarbonInfo = getCarbonInfo(tomorrow) ## Remove function for this as can be done in one line
     sendMessageToDiscord()
-
-def getDate(): ## Get current date using datetime
-    print("Getting Date/Time information")
-    currentDate = datetime.datetime.now().strftime("%Y-%m-%d") ## Hopefully compatible with Carbon Intensity API
-    print(f"Current Date: {currentDate}")
-    return currentDate
 
 
 def getCarbonInfo(currentDate):
