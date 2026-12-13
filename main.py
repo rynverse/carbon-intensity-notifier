@@ -14,7 +14,7 @@ def main(): ## Request Carbon Intensity from Carbon Intensity API (NESO)
     ## Get Carbon Info
     todaysCarbonInfo = getCarbonInfo(today)
     tomorrowCarbonInfo = getCarbonInfo(tomorrow) ## Remove function for this as can be done in one line
-    sendMessageToDiscord()
+    sendMessageToTelegram()
 
 
 def getCarbonInfo(currentDate):
@@ -41,9 +41,16 @@ def getCarbonInfo(currentDate):
 def convertFromJSON(jsonResponses):
     print("Converting from JSON to a more readable format")
 
-def sendMessageToDiscord(): ## Temporary for now, until we can find a proper solution to send either by message etc.
-    print("Message being send to discord via Webhook API")
+def sendMessageToTelegram(): ## Sends a message via a Telegram Bot
+    telegramBotToken = '[botToken]'
+    telegramChatID = getTelegramChatID()
 
+    print(f"Telegram Bot Token: {telegramBotToken}")
+    print(f"Telegram Chat ID: {telegramChatID}")
+    print("Message being sent to Telegram using the Telegram API")
+
+def getTelegramChatID(): ## Only needs to be used once to get Telegram chat ID
+    print("Getting Telegram chat ID..")
 
 ## Start the Program
 main()
